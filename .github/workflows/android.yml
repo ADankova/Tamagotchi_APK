@@ -1,7 +1,7 @@
 name: Android APK
 
 # Публичный репозиторий только для сборки: кода игры здесь нет.
-# Код скачивается из приватного ADankova/Tamagotchi по секрету SOURCE_TOKEN
+# Код скачивается из приватного ADankova/Tamagotchi по секрету TAMAGOTCHI_APK
 # (fine-grained токен с доступом Contents: Read-only только к ADankova/Tamagotchi).
 # В публичном репозитории минуты GitHub Actions бесплатны.
 # Запуск: Actions → «Android APK» → Run workflow.
@@ -34,7 +34,7 @@ jobs:
         with:
           repository: ADankova/Tamagotchi
           ref: ${{ inputs.ref }}
-          token: ${{ secrets.SOURCE_TOKEN }}
+          token: ${{ secrets.TAMAGOTCHI_APK }}
           persist-credentials: false
 
       - name: Коммит исходного кода
