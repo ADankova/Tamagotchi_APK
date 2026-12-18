@@ -65,6 +65,8 @@ jobs:
           node scripts/android-theme.mjs android/app/src/main/res
           node scripts/android-strings.mjs android/app/src/main/res
           node scripts/android-manifest.mjs android/app/src/main/AndroidManifest.xml
+          # Виджет на рабочий стол (если он есть в коде игры).
+          if [ -f scripts/android-widget.mjs ]; then node scripts/android-widget.mjs android/app/src/main; fi
           npx cap sync android
 
       - name: Проверка настроек Android
